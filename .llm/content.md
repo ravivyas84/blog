@@ -2,12 +2,13 @@
 
 > **Auto-maintained**: Update this file whenever posts or pages are added, removed, or renamed. See [conventions.md](conventions.md) for update instructions.
 >
-> **Total: 62 blog posts, 9 static pages**
+> **Total: 63 blog posts, 9 static pages**
 
 ## Blog Posts (sorted by date, newest first)
 
 | Date | Title | Filename | Tags |
 |---|---|---|---|
+| 2026-12-06 | The Economics of Personal Software | `the-economics-of-personal-software.md` | artificial-intelligence, software-development |
 | 2026-05-03 | Using IDEs as a Harness for Thinking and Writing | `ide-as-thinking-harness.md` | artificial-intelligence, productivity, product-management |
 | 2026-04-26 | The Two Things That Make My AI Development Actually Work | `specs-iterations-ai-development.md` | artificial-intelligence, product-management, software-development |
 | 2026-03-21 | The Future of Knowledge Work | `future-of-knowledge-work.md` | AI, Knowledge Work, Productivity |
