@@ -93,6 +93,8 @@ These values are hardcoded in Astro config, helper modules, and layout/component
 - The shared header nav is assembled from the `pages/` collection in `src/lib/content.ts` and passed into `SiteHeader` from `BaseLayout.astro`
 - Shared UI intended for Storybook should be written as React components in `src/ui/`, then imported into Astro pages/layouts
 
+- Use `SectionNavigator.astro` for the desktop section rail. Pass a heading selector and dispatch `page-sections-changed` after filtering its targets.
+
 ## Storybook Conventions
 
 - Storybook config lives in `.storybook/`

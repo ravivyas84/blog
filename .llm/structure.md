@@ -17,6 +17,7 @@ markdown-html/
 ├── src/
 │   ├── content.config.ts              # Astro content collections loading from root posts/ + pages/
 │   ├── components/                    # Astro-only UI fragments
+│   │   ├── SectionNavigator.astro     # Floating desktop outline for posts and archive years
 │   │   └── Toc.astro
 │   ├── layouts/
 │   │   └── BaseLayout.astro           # Shared HTML document shell + SEO + scripts

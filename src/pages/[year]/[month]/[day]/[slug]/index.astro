@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
 
+import SectionNavigator from '../../../../../components/SectionNavigator.astro';
 import BaseLayout from '../../../../../layouts/BaseLayout.astro';
 import {
   getAdjacentPosts,
@@ -125,4 +126,5 @@ const readTime = getPostReadTimeMinutes(post);
       <PostNoteCard />
     </aside>
   </div>
+  <SectionNavigator selector="#article-content :is(h2, h3)" />
 </BaseLayout>
