@@ -4,7 +4,7 @@
 
 ## Prerequisites
 
-- Node.js 20+ installed
+- Node.js 26.x installed
 - npm available locally
 
 ## Local Build
@@ -13,7 +13,7 @@
 # From the project root:
 
 # 1. Install dependencies
-npm install
+npm ci
 
 # 2. Build the static site into build/
 npm run build
@@ -74,26 +74,9 @@ build/
 └── favicon.ico                       # Copied from public/
 ```
 
-## CI/CD Pipeline
+## Vercel deployment
 
-**File**: `.github/workflows/go.yml`
-
-**Triggers**:
-- Push to `main` → production deployment
-- Push to `preview` → preview deployment
-- PR against `main` → build only (no deploy step runs)
-
-**Steps**:
-1. `actions/checkout@v4` — checkout code
-2. `actions/setup-node@v4` — install Node 20 and enable npm cache
-3. `npm ci` — install exact dependencies from `package-lock.json`
-4. `npm run build` — generate static site with Astro
-5. Deploy step (branch-conditional):
-   - `main` branch: `cd build && npx vercel --prod --token $TOKEN` (production)
-   - `preview` branch: `cd build && npx vercel --token $TOKEN` (Vercel preview environment)
-
-**Secrets required**:
-- `VERCEN_TOKEN` — Vercel deployment token (note: variable name has a typo, kept for compatibility)
+Vercel builds the site from the repository root. Use Node.js `26.x` in Project Settings → Build and Deployment to match `engines.node` in `package.json`. The build command is `npm run build` and the output directory is `build/`.
 
 ## Local Preview
 

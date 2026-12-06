@@ -4,7 +4,7 @@
 
 ## Language & Runtime
 
-- **Node.js 20+** — primary build/runtime used in CI and local development
+- **Node.js 26.x** — primary build/runtime used on Vercel and in local development
 - **Astro 5** — static site generator and route renderer
 - **TypeScript** — used for Astro config, content schemas, and helpers
 
@@ -43,9 +43,7 @@
 ## Hosting & Deployment
 
 - **Vercel** — static site hosting with global CDN
-- **GitHub Actions** — CI/CD pipeline (`.github/workflows/go.yml`)
-- Trigger: push or PR to `main`, plus push to `preview`
-- Deployment builds with `npm ci && npm run build`, then deploys `build/` via `npx vercel`
+- Vercel builds the Astro site from Git with `npm run build` and serves the generated `build/` directory.
 
 ## Content System
 
