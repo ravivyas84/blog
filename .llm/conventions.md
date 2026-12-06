@@ -114,7 +114,7 @@ These values are hardcoded in Astro config, helper modules, and layout/component
 
 ## Post Page Conventions
 
-- Individual posts at `src/pages/[year]/[month]/[day]/[slug]/index.astro` use a dedicated two-column layout with a floating heading navigator, share card, related-posts card, subscribe card, handwritten note card, and previous/next navigation
+- Individual posts at `src/pages/[year]/[month]/[day]/[slug]/index.astro` use a dedicated two-column layout with a floating heading navigator in the gutter immediately left of the desktop sidebar, share card, related-posts card, subscribe card, handwritten note card, and previous/next navigation
 - Post metadata such as word count and estimated reading time is derived in `src/lib/content.ts`
 - Post hero images are inferred from the first suitable markdown image using helpers in `src/lib/post-meta.ts`; no placeholder hero is rendered when a post has no image
 - Related posts are hand-curated using the optional `relatedPosts` front matter field; no automatic similarity logic is used

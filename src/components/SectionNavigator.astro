@@ -92,7 +92,7 @@ const { selector = 'article h2, article h3' } = Astro.props;
     --label: #333;
     --selected: #efefef;
     position: fixed;
-    right: 20px;
+    right: var(--section-rail-right, 20px);
     top: 50%;
     transform: translateY(-50%);
     z-index: 40;
