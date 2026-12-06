@@ -80,7 +80,6 @@ These values are hardcoded in Astro config, helper modules, and layout/component
 | Theme toggle script | `public/scripts/theme-toggle.js` | explicit light/dark toggle |
 | Post chrome script | `public/scripts/site-chrome.js` | copy-link interactions + mobile header drawer |
 | TOC script | `public/scripts/toc.js` | H2-based post TOC activation, divider insertion, and duplicate-hero suppression |
-| Vercel token secret | `.github/workflows/go.yml` | `VERCEN_TOKEN` |
 
 ## Astro Conventions
 
