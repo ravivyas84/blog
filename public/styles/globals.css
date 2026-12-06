@@ -2246,87 +2246,88 @@ body.site-menu-open .site-header__drawer {
 }
 
 .quotes-page {
-  display: grid;
-  gap: 36px;
+  --quote-attribution: #737373;
+  --quote-note: var(--text-muted);
+  --quote-rule: #d4d4d8;
+  width: min(calc(100vw - 36px), var(--reading-width));
+  margin: clamp(8px, 3vw, 44px) auto 0;
+}
+
+[data-theme="dark"] .quotes-page {
+  --quote-attribution: #a3a3a3;
+  --quote-note: #d4d4d4;
+  --quote-rule: #404040;
 }
 
 .quotes-page__hero {
-  display: grid;
-  gap: 16px;
-  max-width: 760px;
-  padding: 18px 0 8px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
 }
 
 .quotes-page__eyebrow {
   margin: 0;
   color: var(--text-subtle);
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .quotes-page__title {
-  margin: 0;
+  margin: 8px 0;
   color: var(--text);
-  font-family: var(--font-display);
-  font-size: clamp(2.6rem, 4vw, 4rem);
-  line-height: 1.02;
+  font: 700 clamp(36px, 5vw, 50px)/1.1 var(--font-display);
 }
 
 .quotes-page__copy {
   margin: 0;
-  color: var(--text-muted);
-  font-size: 1.06rem;
-  line-height: 1.72;
+  color: var(--text-subtle);
+  font-size: 15px;
 }
 
-.quotes-page__section {
-  display: grid;
-  gap: 20px;
+.quotes-page__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.quotes-page__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 18px;
+.quote-entry {
+  padding: 34px 0;
 }
 
-.quote-card {
-  display: grid;
-  gap: 14px;
-  align-content: start;
-  padding: 22px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg-strong);
+.quote-entry + .quote-entry {
+  border-top: 1px solid var(--border);
 }
 
-.quote-card__text {
+.quote-entry__text {
   margin: 0;
   color: var(--text);
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-style: italic;
-  line-height: 1.3;
+  font: italic 400 22px/1.45 var(--font-display);
 }
 
-.quote-card__attribution {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.98rem;
-  font-weight: 700;
+.quote-entry__attribution {
+  margin: 8px 0 0;
+  color: var(--quote-attribution);
+  font-size: 14px;
 }
 
-.quote-card__attribution a {
-  color: var(--text-muted);
+.quote-entry__attribution a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
-.quote-card__why {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 1rem;
-  line-height: 1.62;
+.quote-entry__note {
+  margin: 14px 0 0;
+  padding-left: 14px;
+  border-left: 2px solid var(--quote-rule);
+  color: var(--quote-note);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@media (max-width: 639px) {
+  .quote-entry__text { font-size: 20px; }
 }
 
 .page-shell.page-shell--about {
@@ -2941,14 +2942,6 @@ body.site-menu-open .site-header__drawer {
     grid-template-columns: 1fr;
   }
 
-  .quote-card {
-    padding: 20px;
-  }
-
-  .quotes-page__grid {
-    grid-template-columns: 1fr;
-  }
-
   .about-banner__avatar {
     width: 72px;
     height: 72px;
@@ -3247,14 +3240,6 @@ body.site-menu-open .site-header__drawer {
   color: var(--text);
   font-size: 1.12rem;
   font-weight: 600;
-}
-
-.post-reading-divider__hint {
-  margin: 10px 0 0;
-  color: var(--text);
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-style: italic;
 }
 
 .post-sidebar-card {

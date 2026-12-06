@@ -19,7 +19,6 @@ import { PostNoteCard } from '../../../../../ui/PostNoteCard';
 import { PostRelatedPostsCard } from '../../../../../ui/PostRelatedPostsCard';
 import { PostShareCard } from '../../../../../ui/PostShareCard';
 import { PostSubscribeCard } from '../../../../../ui/PostSubscribeCard';
-import { PostTableOfContentsCard } from '../../../../../ui/PostTableOfContentsCard';
 
 export const getStaticPaths = (async () => {
   const posts = await getAllPosts();
@@ -36,10 +35,7 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { post } = Astro.props;
-const { Content, headings } = await render(post);
-const tocItems = headings
-  .filter((heading) => heading.depth === 2)
-  .map((heading) => ({ id: heading.slug, text: heading.text }));
+const { Content } = await render(post);
 const { newer, older } = await getAdjacentPosts(post);
 const relatedPosts = (await getRelatedPosts(post)).map((relatedPost) => ({
   href: getPostPermalink(relatedPost),
@@ -119,7 +115,6 @@ const readTime = getPostReadTimeMinutes(post);
     </article>
 
     <aside class="post-page__sidebar">
-      {tocItems.length > 0 && <PostTableOfContentsCard items={tocItems} />}
       <PostShareCard postTitle={post.data.title} postUrl={postUrl} />
       <PostRelatedPostsCard items={relatedPosts} />
       <PostSubscribeCard />

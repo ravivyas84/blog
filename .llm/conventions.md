@@ -47,7 +47,7 @@ Legacy fields such as `discuss`, `hnlink`, and `twitter` may exist in older post
 1. Create a new `.md` file in `posts/`
 2. Add YAML front matter with at least `title`, `date`, and `slug`
 3. Write content in Markdown below the front matter
-4. Use H2 (`##`) headings — they become TOC entries automatically
+4. Use H2 (`##`) headings — H2 and H3 appear in the floating section navigator
 5. Images: place in `public/assets/` and reference as `/assets/filename.ext`
 6. Run the build: `npm run build`
 7. **Update `.llm/content.md`** with the new post entry
@@ -79,7 +79,7 @@ These values are hardcoded in Astro config, helper modules, and layout/component
 | Primary header nav | `src/lib/content.ts`, `src/layouts/BaseLayout.astro` | derived from selected static pages plus special `Writing`, `Projects and Tools`, and dedicated `/about/` entries |
 | Theme toggle script | `public/scripts/theme-toggle.js` | explicit light/dark toggle |
 | Post chrome script | `public/scripts/site-chrome.js` | copy-link interactions + mobile header drawer |
-| TOC script | `public/scripts/toc.js` | H2-based post TOC activation, divider insertion, and duplicate-hero suppression |
+| TOC script | `public/scripts/toc.js` | Post section grouping, reading-divider insertion, and duplicate-hero suppression |
 
 ## Astro Conventions
 
@@ -114,7 +114,7 @@ These values are hardcoded in Astro config, helper modules, and layout/component
 
 ## Post Page Conventions
 
-- Individual posts at `src/pages/[year]/[month]/[day]/[slug]/index.astro` use a dedicated two-column layout with a sidebar TOC, share card, related-posts card, subscribe card, handwritten note card, and previous/next navigation
+- Individual posts at `src/pages/[year]/[month]/[day]/[slug]/index.astro` use a dedicated two-column layout with a floating heading navigator, share card, related-posts card, subscribe card, handwritten note card, and previous/next navigation
 - Post metadata such as word count and estimated reading time is derived in `src/lib/content.ts`
 - Post hero images are inferred from the first suitable markdown image using helpers in `src/lib/post-meta.ts`; no placeholder hero is rendered when a post has no image
 - Related posts are hand-curated using the optional `relatedPosts` front matter field; no automatic similarity logic is used

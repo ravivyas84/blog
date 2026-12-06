@@ -5,7 +5,6 @@ document.addEventListener('DOMContentLoaded', function () {
   wrapSections(articleContent);
   hideDuplicatedHeroImage(articleContent);
   insertReadingDivider(articleContent);
-  setupToc(articleContent);
 });
 
 function wrapSections(articleContent) {
@@ -59,8 +58,7 @@ function insertReadingDivider(articleContent) {
   divider.innerHTML =
     '<a class="post-reading-divider__link" href="#' +
     nextId +
-    '">Keep reading <span aria-hidden="true">→</span></a>' +
-    '<p class="post-reading-divider__hint">Or jump to a section from the sidebar.</p>';
+    '">Keep reading <span aria-hidden="true">→</span></a>';
 
   if (nextId) {
     divider.querySelector('a').addEventListener('click', function (event) {
@@ -73,42 +71,4 @@ function insertReadingDivider(articleContent) {
   }
 
   sections[0].after(divider);
-}
-
-function setupToc(articleContent) {
-  var headings = articleContent.querySelectorAll('h2[id]');
-  var links = document.querySelectorAll('.post-toc-link');
-  if (!headings.length || !links.length) return;
-
-  links.forEach(function (link) {
-    link.addEventListener('click', function (event) {
-      var href = link.getAttribute('href');
-      if (!href || href.charAt(0) !== '#') return;
-
-      var target = document.getElementById(href.slice(1));
-      if (!target) return;
-
-      event.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  });
-
-  var observer = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-
-        links.forEach(function (link) {
-          link.classList.toggle('post-toc-link--active', link.getAttribute('href') === '#' + entry.target.id);
-        });
-      });
-    },
-    {
-      rootMargin: '-15% 0px -70% 0px',
-    },
-  );
-
-  headings.forEach(function (heading) {
-    observer.observe(heading);
-  });
 }
