@@ -132,7 +132,7 @@ Markdown files (posts/, pages/)
 | `src/pages/projects-and-tools/index.astro` | Renders the dedicated projects/tools catalog page |
 | `src/pages/quotes/index.astro` | Renders the dedicated favorite quotes page |
 | `src/pages/[year]/[month]/[day]/[slug]/index.astro` | Renders redesigned post pages with hero metadata, sidebar cards, and adjacent navigation |
-| `src/pages/posts/index.astro` | All-posts listing page |
+| `src/pages/posts/index.astro` | Year-grouped writing archive with a featured latest post and client-side topic filters |
 | `src/pages/search/index.astro` | Client-side search results page (renders `SearchResults` with `client:load`) |
 | `src/pages/search.json.ts` | Astro API endpoint generating `/search.json` at build time — full-text index of all posts and pages |
 | `src/ui/SearchResults.tsx` | Client-side React component: fetches `/search.json`, filters by query, updates URL via `history.replaceState` |

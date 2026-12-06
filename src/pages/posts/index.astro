@@ -1,32 +1,180 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { SectionTitle } from '../../ui/SectionTitle';
-import { WritingListItem } from '../../ui/WritingListItem';
-import { formatTagLabel, getAllPosts, getPostPermalink } from '../../lib/content';
-import { formatDisplayDate } from '../../lib/site';
+import { getAllPosts, getPostPermalink, type PostEntry } from '../../lib/content';
+import { formatDisplayDate, formatPostDate, slugifyTag } from '../../lib/site';
 
-const posts = (await getAllPosts()).map((post) => ({
-  id: post.id,
-  title: post.data.title,
-  href: getPostPermalink(post),
-  date: formatDisplayDate(post.data.date),
-  tags: post.data.tags.map(formatTagLabel),
-}));
+const topics = [
+  { label: 'AI', tags: ['ai', 'artificial-intelligence'] },
+  { label: 'Product Management', tags: ['product-management'] },
+  { label: 'Software', tags: ['software-development'] },
+  { label: 'Knowledge Work', tags: ['knowledge-work'] },
+];
+const shortDate = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const posts = await getAllPosts();
+const latest = posts[0];
+const years = new Map<number, PostEntry[]>();
+for (const post of posts) {
+  const year = post.data.date.getUTCFullYear();
+  if (!years.has(year)) years.set(year, []);
+  years.get(year)!.push(post);
+}
+
+function tagLabel(tag: string) {
+  const slug = slugifyTag(tag);
+  if (topics[0].tags.includes(slug)) return 'AI';
+  if (slug === 'seo') return 'SEO';
+  const words = tag.trim().replaceAll('-', ' ').toLowerCase();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
 ---
 
 <BaseLayout title="Blog" canonicalPath="/posts/" pageClass="page-shell--content">
-  <section class="posts-listing-section latest-writing-section">
-    <SectionTitle icon="writing" title="All Writing" headingLevel={1} />
-    <div class="latest-writing-section__list">
-      {posts.map((post) => (
-        <WritingListItem
-          key={post.id}
-          date={post.date}
-          href={post.href}
-          tags={post.tags}
-          title={post.title}
-        />
-      ))}
+  <section class="archive" aria-labelledby="archive-title">
+    <h1 id="archive-title">All Writing</h1>
+    <p class="subtitle">Essays on product management, AI, and personal software.</p>
+    <div class="filters" role="group" aria-label="Filter posts by topic" hidden>
+      <button type="button" data-tags="" aria-pressed="true">All</button>
+      {topics.map(topic => <button type="button" data-tags={topic.tags.join(' ')} aria-pressed="false">{topic.label}</button>)}
     </div>
+    <span class="sr-only" role="status"></span>
+
+    {latest && (
+      <a class="featured" href={getPostPermalink(latest)}>
+        <span class="eyebrow">Latest · <time datetime={formatPostDate(latest.data.date)}>{formatDisplayDate(latest.data.date)}</time></span>
+        <h2>{latest.data.title}</h2>
+        {latest.data.description && <p class="summary">{latest.data.description}</p>}
+        {latest.data.tags.length > 0 && <span class="featured-tags">{latest.data.tags.map(tagLabel).join(' · ')}</span>}
+      </a>
+    )}
+
+    {Array.from(years, ([year, entries]) => (
+      <section class="year" hidden={entries.length === 1 && entries[0] === latest}>
+        <h2>{year}</h2>
+        <ul>
+          {entries.map(post => (
+            <li class="row" hidden={post === latest} data-latest={post === latest ? '' : undefined} data-tags={post.data.tags.map(slugifyTag).join(' ')}>
+              <time datetime={formatPostDate(post.data.date)}>{shortDate.format(post.data.date)}</time>
+              <a class="title" href={getPostPermalink(post)}>{post.data.title}</a>
+              {post.data.tags.length > 0 && (
+                <span class="tags" tabindex="0" aria-describedby={`tags-${post.id}`}>
+                  {tagLabel(post.data.tags[0])}
+                  {post.data.tags.length > 1 && <span class="overflow"> +{post.data.tags.length - 1}</span>}
+                  <span class="tooltip" role="tooltip" id={`tags-${post.id}`}>{post.data.tags.map(tagLabel).join(' · ')}</span>
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
   </section>
 </BaseLayout>
+
+<script>
+  const archive = document.querySelector<HTMLElement>('.archive')!;
+  const filters = archive.querySelector<HTMLElement>('.filters')!;
+  const buttons = filters.querySelectorAll('button');
+  const featured = archive.querySelector<HTMLElement>('.featured');
+  const years = archive.querySelectorAll<HTMLElement>('.year');
+  const status = archive.querySelector<HTMLElement>('[role="status"]')!;
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const selected = button.dataset.tags;
+      for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+      if (featured) featured.hidden = Boolean(selected);
+      let count = featured && !featured.hidden ? 1 : 0;
+      for (const year of years) {
+        let visible = 0;
+        for (const row of year.querySelectorAll<HTMLElement>('.row')) {
+          const tags = row.dataset.tags!.split(' ');
+          row.hidden = selected ? !selected.split(' ').some(tag => tags.includes(tag)) : row.hasAttribute('data-latest');
+          if (!row.hidden) visible++;
+        }
+        year.hidden = visible === 0;
+        count += visible;
+      }
+      status.textContent = `${count} ${count === 1 ? 'post' : 'posts'} shown.`;
+    });
+  }
+  filters.hidden = false;
+</script>
+
+<style>
+  .archive {
+    --meta: #737373;
+    --overflow: #a3a3a3;
+    --feature: #f7f7f7;
+    --summary: #555;
+    max-width: 760px;
+    margin: clamp(8px, 3vw, 44px) auto 0;
+  }
+  :global([data-theme="dark"]) .archive {
+    --meta: #a3a3a3;
+    --overflow: #888;
+    --feature: #141414;
+    --summary: #bbb;
+  }
+  .archive [hidden] { display: none; }
+  h1 { margin: 0; font: 600 clamp(36px, 5vw, 50px)/1.1 var(--font-display); letter-spacing: -.035em; }
+  .subtitle { margin: 10px 0 0; font-size: 15px; color: var(--text-subtle); }
+  .filters { display: flex; gap: 8px; overflow-x: auto; padding: 4px; margin: 20px -4px -4px; }
+  button {
+    flex: none;
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-strong);
+    color: var(--text-muted);
+    font: 500 13px/1.4 var(--font-body);
+    cursor: pointer;
+  }
+  button:hover { background: var(--bg-muted); }
+  button[aria-pressed="true"] { color: var(--bg-strong); background: var(--text); border-color: var(--text); }
+  .featured {
+    display: grid;
+    gap: 8px;
+    margin-top: 24px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--feature);
+  }
+  .eyebrow, time, .year h2 { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .eyebrow { color: var(--text-subtle); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+  .featured h2 { margin: 0; font-size: clamp(22px, 3vw, 24px); font-weight: 500; line-height: 1.3; }
+  .featured:is(:hover, :focus-visible) h2, .title:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .15em; }
+  .summary { margin: 0; color: var(--summary); font-size: 15px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .featured-tags { color: var(--meta); font-size: 12px; }
+  .year { margin-top: 44px; }
+  .year h2 { margin: 0 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 15px; font-weight: 500; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  .row { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 10px 0; line-height: 1.5; }
+  .row time, .tags { color: var(--meta); font-size: 13px; }
+  .title { font-size: 16px; font-weight: 500; }
+  .tags { position: relative; white-space: nowrap; cursor: help; }
+  .overflow { color: var(--overflow); }
+  .tooltip {
+    position: absolute;
+    z-index: 1;
+    bottom: 100%;
+    right: 0;
+    width: max-content;
+    max-width: min(280px, 80vw);
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg-strong);
+    color: var(--text-muted);
+    white-space: normal;
+    visibility: hidden;
+  }
+  .tags:is(:hover, :focus) .tooltip { visibility: visible; }
+  @media (max-width: 639px) {
+    .archive { padding-inline: 8px; }
+    .row { grid-template-columns: auto 1fr; gap: 3px 12px; }
+    .title { grid-row: 1; grid-column: 1 / -1; }
+    .tags { justify-self: start; }
+    .tooltip { right: auto; left: 0; max-width: min(240px, 65vw); }
+  }
+</style>
