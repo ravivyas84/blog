@@ -108,6 +108,7 @@ These values are hardcoded in Astro config, helper modules, and layout/component
 - `BrandMark` is the composed wordmark lockup; the green dot is a purely visual separator/accent, not a status indicator
 - The shared search field submits to `/search/?q=...`; `src/pages/search.json.ts` generates the full-text index and `src/ui/SearchResults.tsx` filters posts/pages client-side
 - The theme toggle remains functional and is wired by `public/scripts/theme-toggle.js`
+- `src/layouts/BaseLayout.astro` inlines a small theme bootstrap script in `<head>` (via `set:html`, since `is:inline` scripts do not interpolate `{...}`) so a saved `site-theme` preference applies before first paint
 - Favorite quotes are stored in `src/lib/site-profile.ts`; `FavoriteQuoteSection` randomly displays one quote on load and links to `/quotes/`
 
 ## Post Page Conventions

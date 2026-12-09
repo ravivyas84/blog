@@ -29,7 +29,7 @@ const themeBootstrapScript = `
 <!doctype html>
 <html lang="en">
   <head>
-    <script is:inline>{themeBootstrapScript}</script>
+    <script is:inline set:html={themeBootstrapScript}></script>
     <title>{title}</title>
     <meta property="og:title" content={title} />
     {description && (
