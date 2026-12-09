@@ -1,0 +1,38 @@
+{
+  "label": "preview-fonts",
+  "base": "https://go-blog-git-preview-mailravivyascoms-projects.vercel.app",
+  "runs": 3,
+  "date": "2026-12-09T15:51:09.747Z",
+  "results": {
+    "/": {
+      "score": 100,
+      "fcpMs": 911.269,
+      "lcpMs": 911.269,
+      "tbtMs": 0,
+      "cls": 0,
+      "totalKiB": 111.662109375,
+      "fontKiB": 65.89453125,
+      "requests": 12
+    },
+    "/2026/02/22/something-big-is-happening-notes-from-my-world/": {
+      "score": 100,
+      "fcpMs": 924.253,
+      "lcpMs": 924.253,
+      "tbtMs": 34.5,
+      "cls": 0,
+      "totalKiB": 161.744140625,
+      "fontKiB": 115.78125,
+      "requests": 14
+    },
+    "/2026/05/03/ide-as-thinking-harness/": {
+      "score": 77,
+      "fcpMs": 943.292,
+      "lcpMs": 6123.880999999999,
+      "tbtMs": 11,
+      "cls": 0,
+      "totalKiB": 1062.884765625,
+      "fontKiB": 115.814453125,
+      "requests": 14
+    }
+  }
+}

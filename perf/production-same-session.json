@@ -1,0 +1,38 @@
+{
+  "label": "production-same-session",
+  "base": "https://ravivyas.com",
+  "runs": 3,
+  "date": "2026-12-09T15:53:02.715Z",
+  "results": {
+    "/": {
+      "score": 98,
+      "fcpMs": 1844.0079999999998,
+      "lcpMs": 1844.0079999999998,
+      "tbtMs": 0,
+      "cls": 0,
+      "totalKiB": 159.7177734375,
+      "fontKiB": 113.5595703125,
+      "requests": 13
+    },
+    "/2026/02/22/something-big-is-happening-notes-from-my-world/": {
+      "score": 98,
+      "fcpMs": 1817.2060000000004,
+      "lcpMs": 1817.2060000000004,
+      "tbtMs": 0,
+      "cls": 0,
+      "totalKiB": 233.0732421875,
+      "fontKiB": 186.576171875,
+      "requests": 15
+    },
+    "/2026/05/03/ide-as-thinking-harness/": {
+      "score": 77,
+      "fcpMs": 1813.598,
+      "lcpMs": 6097.3279999999995,
+      "tbtMs": 0,
+      "cls": 0,
+      "totalKiB": 1134.19140625,
+      "fontKiB": 186.576171875,
+      "requests": 15
+    }
+  }
+}
