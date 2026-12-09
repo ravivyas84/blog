@@ -106,6 +106,23 @@ python3 -m http.server -d build 8000
 
 Then open `http://localhost:8000`.
 
+## Performance Checks
+
+`scripts/lighthouse.mjs` runs mobile Lighthouse several times per URL and reports the median score, FCP, LCP, TBT, CLS, total bytes, font bytes and request count. Lighthouse is run through `npx` (pinned version in the script), so it is not a site dependency.
+
+```bash
+# Production (default base), 3 runs per URL, saved to perf/<label>.json
+npm run perf -- --label baseline-production
+
+# A Vercel preview or a local `npm run preview` server
+npm run perf -- --base http://localhost:4321 --label my-change
+
+# Specific paths, more runs
+npm run perf -- --runs 5 / /posts/
+```
+
+Default URLs: the homepage, `/2026/02/22/something-big-is-happening-notes-from-my-world/` and the image-heavy `/2026/05/03/ide-as-thinking-harness/`. Results are committed in `perf/` so before/after numbers can be compared. Set `CHROME_PATH` to choose the Chrome binary.
+
 ## Artifacts (git-ignored)
 
 - `build/` — generated output directory

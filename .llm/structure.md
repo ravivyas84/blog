@@ -64,6 +64,10 @@ markdown-html/
 │   ├── favicon.ico
 │   └── .well-known/webfinger
 │
+├── scripts/
+│   └── lighthouse.mjs                 # Mobile Lighthouse runner (median of N runs) → perf/
+├── perf/                              # Saved Lighthouse results (baseline and per-change)
+│
 ├── .storybook/                        # Storybook config for the React design system
 │   ├── main.ts
 │   └── preview.ts
