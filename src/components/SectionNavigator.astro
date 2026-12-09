@@ -1,0 +1,188 @@
+---
+interface Props {
+  selector?: string;
+}
+const { selector = 'article h2, article h3' } = Astro.props;
+---
+
+<nav class="section-navigator" aria-label="Page sections" data-selector={selector} hidden>
+  <div class="ticks"></div>
+  <div class="outline"><div class="items"></div></div>
+</nav>
+
+<script>
+  function setupNavigator(nav: HTMLElement) {
+    const desktop = matchMedia('(min-width: 1024px)');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const ticks = nav.querySelector<HTMLElement>('.ticks')!;
+    const items = nav.querySelector<HTMLElement>('.items')!;
+    let headings: HTMLElement[] = [];
+    let active = -1;
+    let frame = 0;
+
+    function track() {
+      frame = 0;
+      if (nav.hidden) return;
+      const offset = Math.max(112, innerHeight * 0.15);
+      let next = 0;
+      if (scrollY > 0) {
+        if (Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight) {
+          next = headings.length - 1;
+        } else {
+          while (next + 1 < headings.length && headings[next + 1].getBoundingClientRect().top <= offset) next++;
+        }
+      }
+      if (next === active) return;
+      for (const list of [ticks, items]) {
+        list.children[active]?.removeAttribute('aria-current');
+        list.children[next].setAttribute('aria-current', 'location');
+      }
+      active = next;
+    }
+
+    function schedule() {
+      if (!frame && !nav.hidden) frame = requestAnimationFrame(track);
+    }
+    const observer = new IntersectionObserver(schedule, { rootMargin: '-15% 0px -70% 0px' });
+
+    function refresh() {
+      observer.disconnect();
+      window.removeEventListener('scroll', schedule);
+      headings = desktop.matches
+        ? Array.from(document.querySelectorAll<HTMLElement>(nav.dataset.selector!)).filter(el => el.getClientRects().length)
+        : [];
+      active = -1;
+      nav.hidden = headings.length < 2;
+      ticks.replaceChildren();
+      items.replaceChildren();
+      if (nav.hidden) return;
+
+      for (const heading of headings) {
+        const label = heading.dataset.navLabel || heading.textContent?.trim() || heading.id;
+        for (const list of [ticks, items]) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          if (list === ticks) button.setAttribute('aria-label', label);
+          else button.textContent = label;
+          button.addEventListener('click', () => {
+            heading.scrollIntoView({ behavior: motion.matches ? 'instant' : 'smooth', block: 'start' });
+          });
+          list.append(button);
+        }
+        heading.classList.add('section-nav-target');
+        observer.observe(heading);
+      }
+      window.addEventListener('scroll', schedule, { passive: true });
+      schedule();
+    }
+
+    desktop.addEventListener('change', refresh);
+    window.addEventListener('resize', schedule);
+    document.addEventListener('page-sections-changed', refresh);
+    refresh();
+  }
+  document.querySelectorAll<HTMLElement>('.section-navigator').forEach(setupNavigator);
+</script>
+
+<style>
+  .section-navigator {
+    --rail: rgb(255 255 255 / 85%);
+    --panel: rgb(255 255 255 / 96%);
+    --tick: #d4d4d8;
+    --label: #333;
+    --selected: #efefef;
+    position: fixed;
+    right: var(--section-rail-right, 20px);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 40;
+  }
+  :global([data-theme="dark"]) .section-navigator {
+    --rail: rgb(17 17 17 / 90%);
+    --panel: rgb(17 17 17 / 96%);
+    --tick: #525252;
+    --label: #d4d4d4;
+    --selected: #262626;
+  }
+  :global(.section-nav-target) { scroll-margin-top: 110px; }
+  .ticks {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-height: 70vh;
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding: 9px 7px;
+    background: var(--rail);
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    backdrop-filter: blur(8px);
+  }
+  .section-navigator :global(button) {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .ticks :global(button) {
+    display: grid;
+    place-items: center;
+    padding: 3.5px 0;
+    width: 20px;
+    flex: none;
+  }
+  .ticks :global(button::before) {
+    content: "";
+    width: 14px;
+    height: 2.5px;
+    border-radius: 9999px;
+    background: var(--tick);
+    transition: width 180ms ease, background-color 180ms ease;
+  }
+  .ticks :global(button[aria-current]::before) { width: 20px; height: 3px; background: var(--text); }
+  .outline {
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    padding-right: 10px;
+    transform: translate(4px, -50%);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
+  }
+  .section-navigator:is(:hover, :focus-within) .outline {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0, -50%);
+  }
+  .items {
+    width: 260px;
+    max-height: 70vh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 8px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 24px rgb(0 0 0 / 6%);
+  }
+  .items :global(button) {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    overflow: hidden;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border-radius: 8px;
+    font: 400 13.5px/1.45 var(--font-body);
+    color: var(--label);
+  }
+  .items :global(button:hover) { background: var(--bg-muted); }
+  .items :global(button[aria-current]) { color: var(--text); background: var(--selected); font-weight: 500; }
+  @media (max-width: 1023px) { .section-navigator { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .outline, .ticks :global(button::before) { transition: none; }
+  }
+</style>

@@ -17,6 +17,7 @@ markdown-html/
 ├── src/
 │   ├── content.config.ts              # Astro content collections loading from root posts/ + pages/
 │   ├── components/                    # Astro-only UI fragments
+│   │   ├── SectionNavigator.astro     # Floating desktop outline for posts and archive years
 │   │   └── Toc.astro
 │   ├── layouts/
 │   │   └── BaseLayout.astro           # Shared HTML document shell + SEO + scripts
@@ -90,7 +91,7 @@ Markdown files (posts/, pages/)
         │
         ▼
   Astro Markdown rendering
-  ├── generate heading metadata for TOC
+  ├── expose article headings to the floating section navigator
   ├── preserve raw HTML in markdown
   ├── add loading="lazy" to images via rehype
   └── render static pages and post bodies
@@ -135,9 +136,9 @@ Markdown files (posts/, pages/)
 | `src/pages/index.astro` | Renders the concept homepage using `src/ui/home/HomePage.tsx` and latest-post data |
 | `src/pages/about/index.astro` | Renders the dedicated About page |
 | `src/pages/projects-and-tools/index.astro` | Renders the dedicated projects/tools catalog page |
-| `src/pages/quotes/index.astro` | Renders the dedicated favorite quotes page |
+| `src/pages/quotes/index.astro` | Renders a single-column quote list with attributions and personal notes |
 | `src/pages/[year]/[month]/[day]/[slug]/index.astro` | Renders redesigned post pages with hero metadata, sidebar cards, and adjacent navigation |
-| `src/pages/posts/index.astro` | All-posts listing page |
+| `src/pages/posts/index.astro` | Year-grouped writing archive with a featured latest post and client-side topic filters |
 | `src/pages/search/index.astro` | Client-side search results page (renders `SearchResults` with `client:load`) |
 | `src/pages/search.json.ts` | Astro API endpoint generating `/search.json` at build time — full-text index of all posts and pages |
 | `src/ui/SearchResults.tsx` | Client-side React component: fetches `/search.json`, filters by query, updates URL via `history.replaceState` |

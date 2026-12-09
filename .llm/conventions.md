@@ -47,7 +47,7 @@ Legacy fields such as `discuss`, `hnlink`, and `twitter` may exist in older post
 1. Create a new `.md` file in `posts/`
 2. Add YAML front matter with at least `title`, `date`, and `slug`
 3. Write content in Markdown below the front matter
-4. Use H2 (`##`) headings — they become TOC entries automatically
+4. Use H2 (`##`) headings — H2 and H3 appear in the floating section navigator
 5. Images: place in `public/assets/` and reference as `/assets/filename.ext`
 6. Run the build: `npm run build`
 7. **Update `.llm/content.md`** with the new post entry
@@ -79,7 +79,7 @@ These values are hardcoded in Astro config, helper modules, and layout/component
 | Primary header nav | `src/lib/content.ts`, `src/layouts/BaseLayout.astro` | derived from selected static pages plus special `Writing`, `Projects and Tools`, and dedicated `/about/` entries |
 | Theme toggle script | `public/scripts/theme-toggle.js` | explicit light/dark toggle |
 | Post chrome script | `public/scripts/site-chrome.js` | copy-link interactions + mobile header drawer |
-| TOC script | `public/scripts/toc.js` | H2-based post TOC activation, divider insertion, and duplicate-hero suppression |
+| TOC script | `public/scripts/toc.js` | Post section grouping, reading-divider insertion, and duplicate-hero suppression |
 
 ## Astro Conventions
 
@@ -93,6 +93,8 @@ These values are hardcoded in Astro config, helper modules, and layout/component
 - The shared header nav is assembled from the `pages/` collection in `src/lib/content.ts` and passed into `SiteHeader` from `BaseLayout.astro`
 - Shared UI intended for Storybook should be written as React components in `src/ui/`, then imported into Astro pages/layouts
 
+- Use `SectionNavigator.astro` for the desktop section rail. Pass a heading selector and dispatch `page-sections-changed` after filtering its targets.
+
 ## Storybook Conventions
 
 - Storybook config lives in `.storybook/`
@@ -103,8 +105,9 @@ These values are hardcoded in Astro config, helper modules, and layout/component
 
 ## Homepage UI Conventions
 
+- Shared styles use monochrome light and dark theme tokens in `public/styles/globals.css`, hairline borders, flat surfaces, and monospace dates. Active projects use a muted green status dot.
 - The homepage is assembled from reusable React components in `src/ui/` and composed in `src/ui/home/HomePage.tsx`
-- `BrandMark` is the composed wordmark lockup; the green dot is a purely visual separator/accent, not a status indicator
+- `BrandMark` is the composed wordmark lockup in the current theme’s primary text color
 - The shared search field submits to `/search/?q=...`; `src/pages/search.json.ts` generates the full-text index and `src/ui/SearchResults.tsx` filters posts/pages client-side
 - Fonts: use `var(--font-body)`, `var(--font-display)` or `var(--font-handwritten)`; do not add Google Fonts or other third-party font requests. A new weight or family means adding a self-hosted woff2 in `public/fonts/` with an `@font-face` at the top of `globals.css`
 - The theme toggle remains functional and is wired by `public/scripts/theme-toggle.js`
@@ -113,7 +116,7 @@ These values are hardcoded in Astro config, helper modules, and layout/component
 
 ## Post Page Conventions
 
-- Individual posts at `src/pages/[year]/[month]/[day]/[slug]/index.astro` use a dedicated two-column layout with a sidebar TOC, share card, related-posts card, subscribe card, handwritten note card, and previous/next navigation
+- Individual posts at `src/pages/[year]/[month]/[day]/[slug]/index.astro` use a dedicated two-column layout with a floating heading navigator in the gutter immediately left of the desktop sidebar, share card, related-posts card, subscribe card, handwritten note card, and previous/next navigation
 - Post metadata such as word count and estimated reading time is derived in `src/lib/content.ts`
 - Post hero images are inferred from the first suitable markdown image using helpers in `src/lib/post-meta.ts`; no placeholder hero is rendered when a post has no image
 - Related posts are hand-curated using the optional `relatedPosts` front matter field; no automatic similarity logic is used
