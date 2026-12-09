@@ -30,6 +30,7 @@
 
 - **Astro + React** — Astro owns routing/content; React components power the shared visual system and homepage sections
 - **CSS**: a single design-system stylesheet in `public/styles/globals.css`
+- **Fonts**: no third-party font requests. Body text uses the system UI font stack (`--font-body`). Headings use self-hosted Fraunces (one variable woff2 per subset, weights 400–700, preloaded from `BaseLayout.astro`) with a metric-adjusted Georgia fallback (`"Fraunces Fallback"`). Handwritten notes use self-hosted Caveat 500. Files and OFL licence live in `public/fonts/`; Latin Extended files load only when needed via `unicode-range`
 - **JavaScript**: existing scripts in `public/scripts/` are still served from `public/`
   - `toc.js` handles the interactive table of contents
   - `theme-toggle.js` handles the explicit light/dark theme toggle

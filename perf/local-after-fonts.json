@@ -1,0 +1,38 @@
+{
+  "label": "local-after-fonts",
+  "base": "http://localhost:5002",
+  "runs": 3,
+  "date": "2026-12-09T05:29:44.057Z",
+  "results": {
+    "/": {
+      "score": 100,
+      "fcpMs": 1056.4368,
+      "lcpMs": 1056.4368,
+      "tbtMs": 0,
+      "cls": 0,
+      "totalKiB": 163.9365234375,
+      "fontKiB": 115.982421875,
+      "requests": 12
+    },
+    "/2026/02/22/something-big-is-happening-notes-from-my-world/": {
+      "score": 100,
+      "fcpMs": 904.4807000000001,
+      "lcpMs": 904.4807000000001,
+      "tbtMs": 0,
+      "cls": 0,
+      "totalKiB": 162.619140625,
+      "fontKiB": 115.982421875,
+      "requests": 13
+    },
+    "/2026/05/03/ide-as-thinking-harness/": {
+      "score": 78,
+      "fcpMs": 912.268,
+      "lcpMs": 6012.268,
+      "tbtMs": 23,
+      "cls": 0,
+      "totalKiB": 1063.2177734375,
+      "fontKiB": 115.982421875,
+      "requests": 13
+    }
+  }
+}

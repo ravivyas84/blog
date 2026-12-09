@@ -59,6 +59,7 @@ markdown-html/
 ├── pages/                             # Static page Markdown files (6 pages)
 ├── public/                            # Static assets copied as-is to build/
 │   ├── assets/
+│   ├── fonts/                         # Self-hosted Fraunces + Caveat woff2 files and OFL.txt
 │   ├── scripts/                       # toc.js, theme-toggle.js, site-chrome.js
 │   ├── styles/
 │   ├── favicon.ico
