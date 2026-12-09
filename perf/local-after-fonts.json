@@ -2,35 +2,35 @@
   "label": "local-after-fonts",
   "base": "http://localhost:5002",
   "runs": 3,
-  "date": "2026-12-09T05:29:44.057Z",
+  "date": "2026-12-09T15:30:28.931Z",
   "results": {
     "/": {
       "score": 100,
-      "fcpMs": 1056.4368,
-      "lcpMs": 1056.4368,
+      "fcpMs": 913.0617,
+      "lcpMs": 913.0617,
       "tbtMs": 0,
       "cls": 0,
-      "totalKiB": 163.9365234375,
-      "fontKiB": 115.982421875,
-      "requests": 12
+      "totalKiB": 111.42578125,
+      "fontKiB": 65.990234375,
+      "requests": 11
     },
     "/2026/02/22/something-big-is-happening-notes-from-my-world/": {
       "score": 100,
-      "fcpMs": 904.4807000000001,
-      "lcpMs": 904.4807000000001,
-      "tbtMs": 0,
+      "fcpMs": 762.5514000000001,
+      "lcpMs": 762.5514000000001,
+      "tbtMs": 32,
       "cls": 0,
-      "totalKiB": 162.619140625,
+      "totalKiB": 161.6259765625,
       "fontKiB": 115.982421875,
       "requests": 13
     },
     "/2026/05/03/ide-as-thinking-harness/": {
-      "score": 78,
-      "fcpMs": 912.268,
-      "lcpMs": 6012.268,
-      "tbtMs": 23,
+      "score": 79,
+      "fcpMs": 756.6124,
+      "lcpMs": 5940.485,
+      "tbtMs": 33,
       "cls": 0,
-      "totalKiB": 1063.2177734375,
+      "totalKiB": 1062.201171875,
       "fontKiB": 115.982421875,
       "requests": 13
     }
