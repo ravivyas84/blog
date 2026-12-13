@@ -21,7 +21,7 @@ export function PostSubscribeCard({ idSuffix = '' }: PostSubscribeCardProps = {}
       <form
         className="post-subscribe-card__form"
         action={NEWSLETTER_SUBSCRIBE_ACTION}
-        method="post"
+        method="get"
         target="_blank"
       >
         <label className="sr-only" htmlFor={`post-subscribe-email${idSuffix}`}>
