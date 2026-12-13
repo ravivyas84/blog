@@ -79,7 +79,7 @@ These values are hardcoded in Astro config, helper modules, and layout/component
 | Primary header nav | `src/lib/content.ts`, `src/layouts/BaseLayout.astro` | derived from selected static pages plus special `Writing`, `Projects and Tools`, and dedicated `/about/` entries |
 | Theme toggle script | `public/scripts/theme-toggle.js` | explicit light/dark toggle |
 | Post chrome script | `public/scripts/site-chrome.js` | copy-link interactions + mobile header drawer |
-| TOC script | `public/scripts/toc.js` | Post section grouping, reading-divider insertion, and duplicate-hero suppression |
+| TOC script | `public/scripts/toc.js` | Post section grouping, inline "In this post" contents list (posts with 4+ H2s, collapsed past 7), and duplicate-hero suppression |
 
 ## Astro Conventions
 
@@ -93,7 +93,7 @@ These values are hardcoded in Astro config, helper modules, and layout/component
 - The shared header nav is assembled from the `pages/` collection in `src/lib/content.ts` and passed into `SiteHeader` from `BaseLayout.astro`
 - Shared UI intended for Storybook should be written as React components in `src/ui/`, then imported into Astro pages/layouts
 
-- Use `SectionNavigator.astro` for the desktop section rail. Pass a heading selector and dispatch `page-sections-changed` after filtering its targets.
+- Use `SectionNavigator.astro` for the desktop section rail; its hover outline numbers H2s, indents H3s, wraps titles to two lines and dims sections already passed. Pass a heading selector and dispatch `page-sections-changed` after filtering its targets.
 
 ## Storybook Conventions
 

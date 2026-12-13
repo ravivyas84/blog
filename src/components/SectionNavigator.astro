@@ -37,6 +37,7 @@ const { selector = 'article h2, article h3' } = Astro.props;
         list.children[active]?.removeAttribute('aria-current');
         list.children[next].setAttribute('aria-current', 'location');
       }
+      Array.from(items.children).forEach((item, index) => item.toggleAttribute('data-read', index < next));
       active = next;
     }
 
@@ -57,13 +58,27 @@ const { selector = 'article h2, article h3' } = Astro.props;
       items.replaceChildren();
       if (nav.hidden) return;
 
+      let section = 0;
       for (const heading of headings) {
         const label = heading.dataset.navLabel || heading.textContent?.trim() || heading.id;
+        const isSection = heading.tagName === 'H2';
+        if (isSection) section++;
         for (const list of [ticks, items]) {
           const button = document.createElement('button');
           button.type = 'button';
-          if (list === ticks) button.setAttribute('aria-label', label);
-          else button.textContent = label;
+          if (list === ticks) {
+            button.setAttribute('aria-label', label);
+          } else {
+            button.dataset.level = isSection ? '2' : '3';
+            const number = document.createElement('span');
+            number.className = 'number';
+            number.setAttribute('aria-hidden', 'true');
+            number.textContent = isSection ? String(section).padStart(2, '0') : '';
+            const text = document.createElement('span');
+            text.className = 'label';
+            text.textContent = label;
+            button.append(number, text);
+          }
           button.addEventListener('click', () => {
             heading.scrollIntoView({ behavior: motion.matches ? 'instant' : 'smooth', block: 'start' });
           });
@@ -156,7 +171,7 @@ const { selector = 'article h2, article h3' } = Astro.props;
     transform: translate(0, -50%);
   }
   .items {
-    width: 260px;
+    width: 320px;
     max-height: 70vh;
     overflow: auto;
     overscroll-behavior: contain;
@@ -168,17 +183,32 @@ const { selector = 'article h2, article h3' } = Astro.props;
     box-shadow: 0 4px 24px rgb(0 0 0 / 6%);
   }
   .items :global(button) {
-    display: block;
+    display: flex;
+    gap: 10px;
     width: 100%;
-    padding: 8px 12px;
-    overflow: hidden;
+    padding: 7px 12px;
     text-align: start;
-    text-overflow: ellipsis;
-    white-space: nowrap;
     border-radius: 8px;
-    font: 400 13.5px/1.45 var(--font-body);
+    font: 400 13.5px/1.4 var(--font-body);
     color: var(--label);
   }
+  .items :global(.number) {
+    flex: none;
+    width: 1.6em;
+    color: var(--text-subtle);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .items :global(.label) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+  .items :global(button[data-level="3"]) { padding-left: 24px; font-size: 13px; }
+  .items :global(button[data-read]) { color: var(--text-subtle); }
   .items :global(button:hover) { background: var(--bg-muted); }
   .items :global(button[aria-current]) { color: var(--text); background: var(--selected); font-weight: 500; }
   @media (max-width: 1023px) { .section-navigator { display: none; } }
