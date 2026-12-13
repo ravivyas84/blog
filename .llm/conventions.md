@@ -71,6 +71,7 @@ These values are hardcoded in Astro config, helper modules, and layout/component
 | Favicon path | `src/lib/site.ts` | `/favicon.ico` |
 | Umami script | `src/lib/site.ts` | `https://umami.ravivyas.com/script.js` |
 | Umami website ID | `src/lib/site.ts` | `50b4b12b-136c-43fd-9ce3-f363e870995b` |
+| Umami events | `src/ui/PostSubscribeCard.tsx` | `Newsletter subscribe` on the Subscribe button via `data-umami-event`, with `placement` = `sidebar` or `mobile-sheet` |
 | Canonical URL base | `astro.config.mjs`, `src/layouts/BaseLayout.astro` | `https://ravivyas.com/` |
 | Blog title | `src/lib/site.ts`, `src/ui/SiteHeader.tsx` | `Ravi Vyas` |
 | Blog tagline | `src/lib/site.ts`, `src/ui/SiteHeader.tsx` | `Musings of a Learner` |
@@ -79,7 +80,7 @@ These values are hardcoded in Astro config, helper modules, and layout/component
 | Primary header nav | `src/lib/content.ts`, `src/layouts/BaseLayout.astro` | derived from selected static pages plus special `Writing`, `Projects and Tools`, and dedicated `/about/` entries |
 | Theme toggle script | `public/scripts/theme-toggle.js` | explicit light/dark toggle |
 | Post chrome script | `public/scripts/site-chrome.js` | copy-link interactions + mobile header drawer |
-| TOC script | `public/scripts/toc.js` | Post section grouping, reading-divider insertion, and duplicate-hero suppression |
+| TOC script | `public/scripts/toc.js` | Post section grouping, inline "In this post" contents list (posts with 4+ H2s; shows 3, "+N more" opens the section navigator), and duplicate-hero suppression |
 
 ## Astro Conventions
 
@@ -93,7 +94,7 @@ These values are hardcoded in Astro config, helper modules, and layout/component
 - The shared header nav is assembled from the `pages/` collection in `src/lib/content.ts` and passed into `SiteHeader` from `BaseLayout.astro`
 - Shared UI intended for Storybook should be written as React components in `src/ui/`, then imported into Astro pages/layouts
 
-- Use `SectionNavigator.astro` for the desktop section rail. Pass a heading selector and dispatch `page-sections-changed` after filtering its targets.
+- Use `SectionNavigator.astro` for the desktop section rail; its hover outline numbers H2s, indents H3s, wraps titles to two lines and dims sections already passed. A faint `NN/NN` counter sits above the ticks; the outline peeks open once per session after the reader passes `startAfter`. With `mobile`, small screens get a bottom bar (current section) that opens the outline as a sheet with a Hide button; optional `share` and `subscribe` slots add icon buttons that open their own panels (each with Close). Slot copies of `PostShareCard`/`PostSubscribeCard` take `idSuffix` to keep ids unique. Other UI can open it by dispatching a cancelable `section-navigator:open` event. Pass a heading selector and dispatch `page-sections-changed` after filtering its targets.
 
 ## Storybook Conventions
 

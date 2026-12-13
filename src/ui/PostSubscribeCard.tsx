@@ -1,14 +1,21 @@
 import { NEWSLETTER_SUBSCRIBE_ACTION } from '../lib/site';
 import { Icon } from './Icon';
 
-export function PostSubscribeCard() {
+type PostSubscribeCardProps = {
+  /** Suffix for element ids, so a second copy (e.g. in the mobile sheet) stays unique. */
+  idSuffix?: string;
+  /** Where the card is shown; sent to Umami with the subscribe click. */
+  placement?: string;
+};
+
+export function PostSubscribeCard({ idSuffix = '', placement = 'sidebar' }: PostSubscribeCardProps = {}) {
   return (
-    <section className="post-sidebar-card post-subscribe-card" aria-labelledby="post-subscribe-title">
+    <section className="post-sidebar-card post-subscribe-card" aria-labelledby={`post-subscribe-title${idSuffix}`}>
       <div className="post-subscribe-card__header">
         <span className="post-subscribe-card__icon-wrap" aria-hidden="true">
           <Icon name="mail" className="post-subscribe-card__icon" />
         </span>
-        <h2 className="post-subscribe-card__title" id="post-subscribe-title">
+        <h2 className="post-subscribe-card__title" id={`post-subscribe-title${idSuffix}`}>
           Get new posts in your inbox
         </h2>
       </div>
@@ -16,21 +23,26 @@ export function PostSubscribeCard() {
       <form
         className="post-subscribe-card__form"
         action={NEWSLETTER_SUBSCRIBE_ACTION}
-        method="post"
+        method="get"
         target="_blank"
       >
-        <label className="sr-only" htmlFor="post-subscribe-email">
+        <label className="sr-only" htmlFor={`post-subscribe-email${idSuffix}`}>
           Email address
         </label>
         <input
           className="post-subscribe-card__input"
-          id="post-subscribe-email"
+          id={`post-subscribe-email${idSuffix}`}
           name="email"
           type="email"
           placeholder="you@example.com"
           required
         />
-        <button className="post-subscribe-card__button" type="submit">
+        <button
+          className="post-subscribe-card__button"
+          type="submit"
+          data-umami-event="Newsletter subscribe"
+          data-umami-event-placement={placement}
+        >
           Subscribe
         </button>
       </form>
