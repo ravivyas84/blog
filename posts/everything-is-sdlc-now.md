@@ -158,9 +158,9 @@ I am not running all of this end to end yet. Here is where my own setup actually
 
 ## End note
 
-For most of my career in product management, if I wanted to get better at creating roadmaps, I would spend time improving how I created roadmaps (The Process)
+For most of my career in product management, if I wanted to get better at creating roadmaps, I would spend time improving how I created roadmaps (the process).
 
-Today, I find myself spending time improving the system that creates them (The product).
+Today, I find myself spending time improving the system that creates them (the product).
 
 When I find a mistake in a roadmap, I can fix it. I can also add a check that catches the same mistake in every subsequent roadmap. When someone asks a particularly insightful question during a review, I can make it part of every future review. When I discover a better way to communicate something, I can incorporate it into the renderer.
 
