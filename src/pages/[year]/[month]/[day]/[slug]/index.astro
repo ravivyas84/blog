@@ -121,5 +121,8 @@ const readTime = getPostReadTimeMinutes(post);
       <PostNoteCard />
     </aside>
   </div>
-  <SectionNavigator selector="#article-content :is(h2, h3)" mobile startAfter=".post-contents" />
+  <SectionNavigator selector="#article-content :is(h2, h3)" mobile startAfter=".post-contents">
+    <Fragment slot="share"><PostShareCard postTitle={post.data.title} postUrl={postUrl} idSuffix="-sheet" /></Fragment>
+    <Fragment slot="subscribe"><PostSubscribeCard idSuffix="-sheet" /></Fragment>
+  </SectionNavigator>
 </BaseLayout>

@@ -93,7 +93,7 @@ These values are hardcoded in Astro config, helper modules, and layout/component
 - The shared header nav is assembled from the `pages/` collection in `src/lib/content.ts` and passed into `SiteHeader` from `BaseLayout.astro`
 - Shared UI intended for Storybook should be written as React components in `src/ui/`, then imported into Astro pages/layouts
 
-- Use `SectionNavigator.astro` for the desktop section rail; its hover outline numbers H2s, indents H3s, wraps titles to two lines and dims sections already passed. A faint `NN/NN` counter sits above the ticks; the outline peeks open once per session after the reader passes `startAfter`. With `mobile`, small screens get a bottom bar (current section) that opens the outline as a sheet. Other UI can open it by dispatching a cancelable `section-navigator:open` event. Pass a heading selector and dispatch `page-sections-changed` after filtering its targets.
+- Use `SectionNavigator.astro` for the desktop section rail; its hover outline numbers H2s, indents H3s, wraps titles to two lines and dims sections already passed. A faint `NN/NN` counter sits above the ticks; the outline peeks open once per session after the reader passes `startAfter`. With `mobile`, small screens get a bottom bar (current section) that opens the outline as a sheet with a Hide button; optional `share` and `subscribe` slots add icon buttons that open their own panels (each with Close). Slot copies of `PostShareCard`/`PostSubscribeCard` take `idSuffix` to keep ids unique. Other UI can open it by dispatching a cancelable `section-navigator:open` event. Pass a heading selector and dispatch `page-sections-changed` after filtering its targets.
 
 ## Storybook Conventions
 

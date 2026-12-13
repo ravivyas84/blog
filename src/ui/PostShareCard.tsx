@@ -3,15 +3,17 @@ import { Icon } from './Icon';
 type PostShareCardProps = {
   postTitle: string;
   postUrl: string;
+  /** Suffix for element ids, so a second copy (e.g. in the mobile sheet) stays unique. */
+  idSuffix?: string;
 };
 
-export function PostShareCard({ postTitle, postUrl }: PostShareCardProps) {
+export function PostShareCard({ postTitle, postUrl, idSuffix = '' }: PostShareCardProps) {
   const twitterUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(postUrl)}&text=${encodeURIComponent(postTitle)}`;
   const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(postUrl)}`;
 
   return (
-    <section className="post-sidebar-card post-share-card" aria-labelledby="post-share-title">
-      <h2 className="post-sidebar-card__eyebrow" id="post-share-title">
+    <section className="post-sidebar-card post-share-card" aria-labelledby={`post-share-title${idSuffix}`}>
+      <h2 className="post-sidebar-card__eyebrow" id={`post-share-title${idSuffix}`}>
         Share this post
       </h2>
       <div className="post-share-card__actions">

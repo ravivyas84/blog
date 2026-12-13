@@ -1,14 +1,19 @@
 import { NEWSLETTER_SUBSCRIBE_ACTION } from '../lib/site';
 import { Icon } from './Icon';
 
-export function PostSubscribeCard() {
+type PostSubscribeCardProps = {
+  /** Suffix for element ids, so a second copy (e.g. in the mobile sheet) stays unique. */
+  idSuffix?: string;
+};
+
+export function PostSubscribeCard({ idSuffix = '' }: PostSubscribeCardProps = {}) {
   return (
-    <section className="post-sidebar-card post-subscribe-card" aria-labelledby="post-subscribe-title">
+    <section className="post-sidebar-card post-subscribe-card" aria-labelledby={`post-subscribe-title${idSuffix}`}>
       <div className="post-subscribe-card__header">
         <span className="post-subscribe-card__icon-wrap" aria-hidden="true">
           <Icon name="mail" className="post-subscribe-card__icon" />
         </span>
-        <h2 className="post-subscribe-card__title" id="post-subscribe-title">
+        <h2 className="post-subscribe-card__title" id={`post-subscribe-title${idSuffix}`}>
           Get new posts in your inbox
         </h2>
       </div>
@@ -19,12 +24,12 @@ export function PostSubscribeCard() {
         method="post"
         target="_blank"
       >
-        <label className="sr-only" htmlFor="post-subscribe-email">
+        <label className="sr-only" htmlFor={`post-subscribe-email${idSuffix}`}>
           Email address
         </label>
         <input
           className="post-subscribe-card__input"
-          id="post-subscribe-email"
+          id={`post-subscribe-email${idSuffix}`}
           name="email"
           type="email"
           placeholder="you@example.com"
