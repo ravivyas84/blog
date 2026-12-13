@@ -1,12 +1,33 @@
 ---
 interface Props {
   selector?: string;
+  /** Show a bottom bar on small screens once the reader passes `startAfter`. */
+  mobile?: boolean;
+  /** Element the reader must scroll past before the mobile bar appears and the rail peeks open. */
+  startAfter?: string;
 }
-const { selector = 'article h2, article h3' } = Astro.props;
+const { selector = 'article h2, article h3', mobile = false, startAfter } = Astro.props;
 ---
 
-<nav class="section-navigator" aria-label="Page sections" data-selector={selector} hidden>
-  <div class="ticks"></div>
+<nav
+  class="section-navigator"
+  aria-label="Page sections"
+  data-selector={selector}
+  data-mobile={mobile ? '' : undefined}
+  data-start-after={startAfter}
+  hidden
+>
+  <button type="button" class="bar" aria-expanded="false">
+    <span class="bar-count"></span>
+    <span class="bar-title"></span>
+    <svg class="bar-chevron" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+      <path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+  <div class="rail">
+    <span class="counter" aria-hidden="true"></span>
+    <div class="ticks"></div>
+  </div>
   <div class="outline"><div class="items"></div></div>
 </nav>
 
@@ -16,13 +37,53 @@ const { selector = 'article h2, article h3' } = Astro.props;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const ticks = nav.querySelector<HTMLElement>('.ticks')!;
     const items = nav.querySelector<HTMLElement>('.items')!;
+    const counter = nav.querySelector<HTMLElement>('.counter')!;
+    const bar = nav.querySelector<HTMLButtonElement>('.bar')!;
+    const barCount = nav.querySelector<HTMLElement>('.bar-count')!;
+    const barTitle = nav.querySelector<HTMLElement>('.bar-title')!;
+    const mobileEnabled = nav.hasAttribute('data-mobile');
+    const startAfterSelector = nav.dataset.startAfter;
+    const peekKey = 'section-nav-peeked';
     let headings: HTMLElement[] = [];
+    let sectionNumbers: number[] = [];
+    let sectionTotal = 0;
     let active = -1;
     let frame = 0;
+    let peekTimer = 0;
+
+    const pad = (n: number) => String(n).padStart(2, '0');
+
+    function setOpen(open: boolean) {
+      nav.classList.toggle('open', open);
+      bar.setAttribute('aria-expanded', String(open));
+    }
+
+    // True once the reader has scrolled past the intro contents list (or the first heading).
+    function pastStart() {
+      const marker = startAfterSelector ? document.querySelector(startAfterSelector) : null;
+      if (marker) return marker.getBoundingClientRect().bottom < 0;
+      return headings.length > 0 && headings[0].getBoundingClientRect().top < innerHeight * 0.3;
+    }
+
+    function updateChrome() {
+      const started = pastStart();
+      if (!desktop.matches && mobileEnabled) {
+        const article = headings[0]?.closest('article, #article-content');
+        const ended = article ? article.getBoundingClientRect().bottom < innerHeight * 0.6 : false;
+        const show = started && !ended;
+        nav.classList.toggle('show-bar', show);
+        if (!show) setOpen(false);
+      } else if (desktop.matches && started && startAfterSelector && !sessionStorage.getItem(peekKey)) {
+        sessionStorage.setItem(peekKey, '1');
+        nav.classList.add('peek');
+        peekTimer = window.setTimeout(() => nav.classList.remove('peek'), 2200);
+      }
+    }
 
     function track() {
       frame = 0;
       if (nav.hidden) return;
+      updateChrome();
       const offset = Math.max(112, innerHeight * 0.15);
       let next = 0;
       if (scrollY > 0) {
@@ -38,6 +99,10 @@ const { selector = 'article h2, article h3' } = Astro.props;
         list.children[next].setAttribute('aria-current', 'location');
       }
       Array.from(items.children).forEach((item, index) => item.toggleAttribute('data-read', index < next));
+      const count = `${pad(sectionNumbers[next])}/${pad(sectionTotal)}`;
+      counter.textContent = count;
+      barCount.textContent = count;
+      barTitle.textContent = items.children[next]?.querySelector('.label')?.textContent ?? '';
       active = next;
     }
 
@@ -49,11 +114,18 @@ const { selector = 'article h2, article h3' } = Astro.props;
     function refresh() {
       observer.disconnect();
       window.removeEventListener('scroll', schedule);
-      headings = desktop.matches
+      headings = desktop.matches || mobileEnabled
         ? Array.from(document.querySelectorAll<HTMLElement>(nav.dataset.selector!)).filter(el => el.getClientRects().length)
         : [];
       active = -1;
+      nav.classList.remove('show-bar');
+      setOpen(false);
       nav.hidden = headings.length < 2;
+      // Count only H2s as numbered sections when the page has any; otherwise count every heading.
+      const hasSections = headings.some(h => h.tagName === 'H2');
+      let n = 0;
+      sectionNumbers = headings.map(h => (!hasSections || h.tagName === 'H2' ? ++n : Math.max(n, 1)));
+      sectionTotal = n;
       ticks.replaceChildren();
       items.replaceChildren();
       if (nav.hidden) return;
@@ -61,7 +133,7 @@ const { selector = 'article h2, article h3' } = Astro.props;
       let section = 0;
       for (const heading of headings) {
         const label = heading.dataset.navLabel || heading.textContent?.trim() || heading.id;
-        const isSection = heading.tagName === 'H2';
+        const isSection = heading.tagName === 'H2' || !hasSections;
         if (isSection) section++;
         for (const list of [ticks, items]) {
           const button = document.createElement('button');
@@ -81,6 +153,8 @@ const { selector = 'article h2, article h3' } = Astro.props;
           }
           button.addEventListener('click', () => {
             heading.scrollIntoView({ behavior: motion.matches ? 'instant' : 'smooth', block: 'start' });
+            setOpen(false);
+            button.blur();
           });
           list.append(button);
         }
@@ -90,6 +164,31 @@ const { selector = 'article h2, article h3' } = Astro.props;
       window.addEventListener('scroll', schedule, { passive: true });
       schedule();
     }
+
+    bar.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+    nav.addEventListener('mouseleave', () => {
+      if (desktop.matches) setOpen(false);
+    });
+    nav.addEventListener('mouseenter', () => {
+      window.clearTimeout(peekTimer);
+      nav.classList.remove('peek');
+    });
+    document.addEventListener('click', event => {
+      if (nav.classList.contains('open') && !nav.contains(event.target as Node)) setOpen(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') setOpen(false);
+    });
+    // Other UI (e.g. the inline contents list's "+N more") can ask the navigator to open.
+    document.addEventListener('section-navigator:open', event => {
+      if (nav.hidden || (!desktop.matches && !mobileEnabled)) return;
+      event.preventDefault();
+      window.clearTimeout(peekTimer);
+      nav.classList.remove('peek');
+      if (!desktop.matches) nav.classList.add('show-bar');
+      // Defer so the click that triggered this doesn't immediately close it again.
+      requestAnimationFrame(() => setOpen(true));
+    });
 
     desktop.addEventListener('change', refresh);
     window.addEventListener('resize', schedule);
@@ -120,6 +219,21 @@ const { selector = 'article h2, article h3' } = Astro.props;
     --selected: #262626;
   }
   :global(.section-nav-target) { scroll-margin-top: 110px; }
+  .rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .counter {
+    color: var(--text-subtle);
+    font: 500 10.5px/1 var(--font-mono);
+    letter-spacing: 0.02em;
+    opacity: 0.75;
+    transition: opacity 180ms ease;
+  }
+  .section-navigator:is(:hover, :focus-within, .open, .peek) .counter { opacity: 1; }
+  .bar { display: none; }
   .ticks {
     display: flex;
     flex-direction: column;
@@ -165,10 +279,12 @@ const { selector = 'article h2, article h3' } = Astro.props;
     visibility: hidden;
     transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
   }
-  .section-navigator:is(:hover, :focus-within) .outline {
-    opacity: 1;
-    visibility: visible;
-    transform: translate(0, -50%);
+  @media (min-width: 1024px) {
+    .section-navigator:is(:hover, :focus-within, .open, .peek) .outline {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(0, -50%);
+    }
   }
   .items {
     width: 320px;
@@ -211,8 +327,62 @@ const { selector = 'article h2, article h3' } = Astro.props;
   .items :global(button[data-read]) { color: var(--text-subtle); }
   .items :global(button:hover) { background: var(--bg-muted); }
   .items :global(button[aria-current]) { color: var(--text); background: var(--selected); font-weight: 500; }
-  @media (max-width: 1023px) { .section-navigator { display: none; } }
+  @media (max-width: 1023px) {
+    .section-navigator:not([data-mobile]) { display: none; }
+    .section-navigator[data-mobile] {
+      top: auto;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      transform: translateY(110%);
+      padding: 0 12px calc(12px + env(safe-area-inset-bottom));
+      pointer-events: none;
+      transition: transform 220ms ease;
+    }
+    .section-navigator[data-mobile].show-bar { transform: none; pointer-events: auto; }
+    .rail { display: none; }
+    .section-navigator .bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 24px rgb(0 0 0 / 8%);
+      color: var(--text);
+      text-align: start;
+    }
+    .bar-count {
+      flex: none;
+      color: var(--text-subtle);
+      font: 500 12px/1 var(--font-mono);
+    }
+    .bar-title {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      font: 500 14px/1.3 var(--font-body);
+    }
+    .bar-chevron { flex: none; color: var(--text-subtle); transform: rotate(0deg); transition: transform 180ms ease; }
+    .section-navigator.open .bar-chevron { transform: rotate(180deg); }
+    .outline {
+      top: auto;
+      right: 12px;
+      bottom: calc(100% - env(safe-area-inset-bottom));
+      left: 12px;
+      padding: 0 0 8px;
+      transform: translateY(8px);
+    }
+    .section-navigator.open .outline { opacity: 1; visibility: visible; transform: none; }
+    .items { width: auto; max-height: 60vh; }
+    .items :global(button) { font-size: 14.5px; padding: 10px 12px; }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .outline, .ticks :global(button::before) { transition: none; }
+    .outline, .ticks :global(button::before), .section-navigator, .bar-chevron { transition: none; }
   }
 </style>

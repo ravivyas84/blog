@@ -56,7 +56,7 @@ function insertReadingDivider(articleContent) {
     .filter(Boolean);
   if (headings.length < 4) return;
 
-  var visibleCount = headings.length > 7 ? 5 : headings.length;
+  var visibleCount = 3;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   var nav = document.createElement('nav');
@@ -103,7 +103,11 @@ function insertReadingDivider(articleContent) {
     more.type = 'button';
     more.className = 'post-contents__more';
     more.textContent = '+' + (headings.length - visibleCount) + ' more';
+    more.setAttribute('aria-label', 'Show all ' + headings.length + ' sections');
     more.addEventListener('click', function () {
+      // Prefer opening the floating section navigator; expand inline if nothing handles it.
+      var handled = !document.dispatchEvent(new CustomEvent('section-navigator:open', { cancelable: true }));
+      if (handled) return;
       list.querySelectorAll('li[hidden]').forEach(function (item) {
         item.hidden = false;
       });
