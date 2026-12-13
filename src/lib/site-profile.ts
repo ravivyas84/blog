@@ -53,12 +53,14 @@ export type WritingItem = {
   title: string;
 };
 
+export type ProjectStatus = 'active' | 'wip' | 'on-hold' | 'shutdown';
+
 export type ProjectItem = {
   description: string;
   href: string;
   icon: IconName;
   label: string;
-  status: 'active' | 'on-hold' | 'shutdown';
+  status: ProjectStatus;
   title: string;
 };
 
@@ -118,6 +120,30 @@ export const explorationItems: ExplorationItem[] = [
 ];
 
 export const featuredProjectItems: ProjectItem[] = [
+  {
+    title: 'Folio Explorer',
+    description: 'A macOS app for reading and annotating Markdown, with a local MCP server for agents.',
+    href: '/folio-explorer/',
+    icon: 'book-open',
+    label: 'Visit',
+    status: 'wip',
+  },
+  {
+    title: 'Disk Library',
+    description: 'A macOS app that catalogs drives so I can search them while disconnected and find duplicates.',
+    href: '/disk-library/',
+    icon: 'box',
+    label: 'Visit',
+    status: 'wip',
+  },
+  {
+    title: 'Inbox Atlas',
+    description: 'Shows which senders make the most email noise, using a Gmail export from Google Takeout.',
+    href: '/inbox-atlas/',
+    icon: 'mail',
+    label: 'Visit',
+    status: 'wip',
+  },
   {
     title: 'Atypical PM',
     description: 'Documentation styled site where I write about Product Management.',

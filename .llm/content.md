@@ -2,7 +2,7 @@
 
 > **Auto-maintained**: Update this file whenever posts or pages are added, removed, or renamed. See [conventions.md](conventions.md) for update instructions.
 >
-> **Total: 64 blog posts, 9 static pages**
+> **Total: 64 blog posts, 12 static pages**
 
 ## Blog Posts (sorted by date, newest first)
 
@@ -83,6 +83,9 @@
 | `src/pages/quotes/index.astro` | Favorite Quotes | quotes | Favorite quotes with attribution, source links, and notes on why each quote matters |
 | `capabilitymap.md` | CapabilityMap | capabilitymap | Browser-based capability mapping tool |
 | `dailynotes.md` | Daily Notes | dailynotes | VS Code extension for daily notes and task tracking |
+| `disk-library.md` | Disk Library | disk-library | WIP macOS drive catalog app; newsletter sign-up CTA |
+| `folio-explorer.md` | Folio Explorer | folio-explorer | WIP macOS Markdown reader/annotator with local MCP server; newsletter sign-up CTA |
+| `inbox-atlas.md` | Inbox Atlas | inbox-atlas | WIP Gmail Takeout sender-noise analyzer; newsletter sign-up CTA |
 | `odiocast.md` | Odiocast | odiocast | Defunct podcast/audio product |
 | `puremetrics.md` | PureMetrics | puremetrics | Defunct analytics product |
 | `videos.md` | Videos | videos | Talks, panels, and startup journey videos |

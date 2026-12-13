@@ -17,6 +17,12 @@ type Story = StoryObj<typeof meta>;
 
 export const Active: Story = {};
 
+export const WorkInProgress: Story = {
+  args: {
+    status: 'wip',
+  },
+};
+
 export const OnHold: Story = {
   args: {
     status: 'on-hold',

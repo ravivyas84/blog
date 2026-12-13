@@ -60,6 +60,17 @@ Legacy fields such as `discuss`, `hnlink`, and `twitter` may exist in older post
 4. If it should appear in nav, update `src/lib/site-profile.ts`
 5. **Update `.llm/content.md`** with the new page entry
 
+### Work-in-progress product pages
+
+Unreleased products (`folio-explorer.md`, `disk-library.md`, `inbox-atlas.md`) follow one raw-HTML pattern so they look alike:
+
+- A `.wip-callout` box at the top saying the product isn't available yet, linking to `#stay-updated`
+- A `.product-subscribe` section with `id="stay-updated"` at the bottom: a Substack email form (`https://ravivyas.substack.com/subscribe`) tagged `data-umami-event-placement="product-{slug}"`
+- A floating `.dn-cta-bar` whose button jumps to `#stay-updated`
+- A matching entry in `featuredProjectItems` (`src/lib/site-profile.ts`) with `status: 'wip'`, which `StatusPill` shows as "WIP" with an amber dot (`--status-wip`)
+
+When a product ships, change its status to `active`, remove the WIP callout and form, and point the CTA bar at the download or app link.
+
 ## Hardcoded Configuration
 
 These values are hardcoded in Astro config, helper modules, and layout/components:
@@ -71,7 +82,7 @@ These values are hardcoded in Astro config, helper modules, and layout/component
 | Favicon path | `src/lib/site.ts` | `/favicon.ico` |
 | Umami script | `src/lib/site.ts` | `https://umami.ravivyas.com/script.js` |
 | Umami website ID | `src/lib/site.ts` | `50b4b12b-136c-43fd-9ce3-f363e870995b` |
-| Umami events | `src/ui/PostSubscribeCard.tsx` | `Newsletter subscribe` on the Subscribe button via `data-umami-event`, with `placement` = `sidebar` or `mobile-sheet` |
+| Umami events | `src/ui/PostSubscribeCard.tsx`, WIP product pages in `pages/` | `Newsletter subscribe` on the Subscribe button via `data-umami-event`, with `placement` = `sidebar`, `mobile-sheet`, or `product-{slug}` |
 | Canonical URL base | `astro.config.mjs`, `src/layouts/BaseLayout.astro` | `https://ravivyas.com/` |
 | Blog title | `src/lib/site.ts`, `src/ui/SiteHeader.tsx` | `Ravi Vyas` |
 | Blog tagline | `src/lib/site.ts`, `src/ui/SiteHeader.tsx` | `Musings of a Learner` |
@@ -106,7 +117,7 @@ These values are hardcoded in Astro config, helper modules, and layout/component
 
 ## Homepage UI Conventions
 
-- Shared styles use monochrome light and dark theme tokens in `public/styles/globals.css`, hairline borders, flat surfaces, and monospace dates. Active projects use a muted green status dot.
+- Shared styles use monochrome light and dark theme tokens in `public/styles/globals.css`, hairline borders, flat surfaces, and monospace dates. Active projects use a muted green status dot; WIP projects use an amber dot (`--status-wip`).
 - The homepage is assembled from reusable React components in `src/ui/` and composed in `src/ui/home/HomePage.tsx`
 - `BrandMark` is the composed wordmark lockup in the current theme’s primary text color
 - The shared search field submits to `/search/?q=...`; `src/pages/search.json.ts` generates the full-text index and `src/ui/SearchResults.tsx` filters posts/pages client-side

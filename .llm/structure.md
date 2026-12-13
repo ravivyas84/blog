@@ -57,7 +57,7 @@ markdown-html/
 │       └── [year]/[month]/[day]/[slug]/index.astro  # Blog post permalinks
 │
 ├── posts/                             # Blog post Markdown files (64 posts)
-├── pages/                             # Static page Markdown files (6 pages)
+├── pages/                             # Static page Markdown files (9 pages)
 ├── public/                            # Static assets copied as-is to build/
 │   ├── assets/
 │   ├── fonts/                         # Self-hosted Fraunces + Caveat woff2 files and OFL.txt
