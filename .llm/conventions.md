@@ -71,6 +71,7 @@ These values are hardcoded in Astro config, helper modules, and layout/component
 | Favicon path | `src/lib/site.ts` | `/favicon.ico` |
 | Umami script | `src/lib/site.ts` | `https://umami.ravivyas.com/script.js` |
 | Umami website ID | `src/lib/site.ts` | `50b4b12b-136c-43fd-9ce3-f363e870995b` |
+| Umami events | `src/ui/PostSubscribeCard.tsx` | `Newsletter subscribe` on the Subscribe button via `data-umami-event`, with `placement` = `sidebar` or `mobile-sheet` |
 | Canonical URL base | `astro.config.mjs`, `src/layouts/BaseLayout.astro` | `https://ravivyas.com/` |
 | Blog title | `src/lib/site.ts`, `src/ui/SiteHeader.tsx` | `Ravi Vyas` |
 | Blog tagline | `src/lib/site.ts`, `src/ui/SiteHeader.tsx` | `Musings of a Learner` |

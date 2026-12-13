@@ -4,9 +4,11 @@ import { Icon } from './Icon';
 type PostSubscribeCardProps = {
   /** Suffix for element ids, so a second copy (e.g. in the mobile sheet) stays unique. */
   idSuffix?: string;
+  /** Where the card is shown; sent to Umami with the subscribe click. */
+  placement?: string;
 };
 
-export function PostSubscribeCard({ idSuffix = '' }: PostSubscribeCardProps = {}) {
+export function PostSubscribeCard({ idSuffix = '', placement = 'sidebar' }: PostSubscribeCardProps = {}) {
   return (
     <section className="post-sidebar-card post-subscribe-card" aria-labelledby={`post-subscribe-title${idSuffix}`}>
       <div className="post-subscribe-card__header">
@@ -35,7 +37,12 @@ export function PostSubscribeCard({ idSuffix = '' }: PostSubscribeCardProps = {}
           placeholder="you@example.com"
           required
         />
-        <button className="post-subscribe-card__button" type="submit">
+        <button
+          className="post-subscribe-card__button"
+          type="submit"
+          data-umami-event="Newsletter subscribe"
+          data-umami-event-placement={placement}
+        >
           Subscribe
         </button>
       </form>
